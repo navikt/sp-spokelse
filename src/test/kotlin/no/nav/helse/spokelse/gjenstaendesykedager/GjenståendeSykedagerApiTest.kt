@@ -154,7 +154,15 @@ internal class GjenståendeSykedagerApiTest : AbstractE2ETest() {
             "MAKSDATO_I_INFOTRYGD",
             "MANGLER_MAKSDATO_I_INFOTRYGD",
         ).forEach { utfall ->
-            assertEquals(1.0, meterRegistry.find("gjenstaende_sykedager_oppslag").tag("utfall", utfall).counter()?.count(), "utfall=$utfall")
+            assertEquals(
+                1.0,
+                meterRegistry
+                    .find("gjenstaende_sykedager_oppslag")
+                    .tag("utfall", utfall)
+                    .counter()
+                    ?.count(),
+                "utfall=$utfall",
+            )
         }
         assertEquals(null, meterRegistry.find("gjenstaende_sykedager_oppslag").tag("utfall", "SISTE_UTBETALING_I_INFOTRYGD").counter())
     }

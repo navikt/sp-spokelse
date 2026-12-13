@@ -1,11 +1,11 @@
 [versions]
-# Må følge Kotlin-versjonen som no.nav.sykepenger.kotlin-pluginen bruker
+# Må følge Kotlin-versjonen som no.nav.sykepenger.gradle-plugins.kotlin-pluginen bruker
 kotlin = "2.5.0"
 kotlinxSerializationJson = "1.13.0"
 tbdLibs = "20261210.0930"
 # Nyere versjon bruker wiremock-jetty12, som kreves av Jetty 12-BOM-en i sykepenger-pluginen
 tbdLibsSignedJwtIssuerTest = "20261210.0930"
-sykepengerGradlePlugins = "20261209.1504"
+sykepengerGradlePlugins = "20261213.1315"
 smiley4KtorOpenapiTools = "5.7.0"
 smiley4SchemaKenerator = "2.7.2"
 
@@ -30,10 +30,10 @@ smiley4-schema-kenerator-core = { module = "io.github.smiley4:schema-kenerator-c
 smiley4-schema-kenerator-reflection = { module = "io.github.smiley4:schema-kenerator-reflection", version.ref = "smiley4SchemaKenerator" }
 smiley4-schema-kenerator-serialization = { module = "io.github.smiley4:schema-kenerator-serialization", version.ref = "smiley4SchemaKenerator" }
 smiley4-schema-kenerator-swagger = { module = "io.github.smiley4:schema-kenerator-swagger", version.ref = "smiley4SchemaKenerator" }
-sykepengerLibs-logging = "no.nav.sykepenger.libs:logging:20261201.1521"
-sykepengerLibs-recordConsumer = "no.nav.sykepenger.libs:record-consumer:20261201.1521"
-sykepengerLibs-postgres = "no.nav.sykepenger.libs:postgres:20261201.1521"
-sykepengerLibs-testing = "no.nav.sykepenger.libs:testing:20261201.1521"
+sp-libs-logging = "no.nav.sykepenger.libs:sp-libs-logging:20261213.1329"
+sp-libs-postgres = "no.nav.sykepenger.libs:sp-libs-postgres:20261213.1329"
+sp-libs-record-consumer = "no.nav.sykepenger.libs:sp-libs-record-consumer:20261213.1329"
+sp-libs-testing = "no.nav.sykepenger.libs:sp-libs-testing:20261213.1329"
 tbdLibs-accessTokenProviderApi = { module = "com.github.navikt.tbd-libs:access-token-provider-api", version.ref = "tbdLibs" }
 tbdLibs-accessTokenProviderTexas = { module = "com.github.navikt.tbd-libs:access-token-provider-texas", version.ref = "tbdLibs" }
 tbdLibs-kafka = { module = "com.github.navikt.tbd-libs:kafka", version.ref = "tbdLibs" }
@@ -56,4 +56,4 @@ smiley4-ktor-openapi-tools = [
 
 [plugins]
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
-sykepenger-deployable = { id = "no.nav.sykepenger.deployable", version.ref = "sykepengerGradlePlugins" }
+sykepenger-deployable = { id = "no.nav.sykepenger.gradle-plugins.deployable", version.ref = "sykepengerGradlePlugins" }

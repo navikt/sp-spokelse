@@ -5,7 +5,6 @@ plugins {
 
 sykepengerDeployable {
     mainClass = "no.nav.helse.spokelse.AppKt"
-    imageName = "helse-spokelse"
 }
 
 dependencies {
@@ -16,8 +15,8 @@ dependencies {
     implementation(libs.tbdLibs.accessTokenProviderTexas)
     implementation(libs.tbdLibs.populasjonstilgangskontrollApi)
     implementation(libs.tbdLibs.populasjonstilgangskontrollTilgangsmaskinen)
-    implementation(libs.sykepengerLibs.logging)
-    implementation(libs.sykepengerLibs.recordConsumer)
+    implementation(libs.sp.libs.logging)
+    implementation(libs.sp.libs.record.consumer)
     implementation(libs.logback.syslog4j)
     implementation(libs.ktor.server.auth.jwt) {
         exclude(group = "junit")
@@ -37,8 +36,8 @@ dependencies {
 
     testImplementation(libs.awaitility)
 
-    testImplementation(testFixtures(libs.sykepengerLibs.postgres))
-    testImplementation(libs.sykepengerLibs.testing)
+    testImplementation(testFixtures(libs.sp.libs.postgres))
+    testImplementation(libs.sp.libs.testing)
     testImplementation(libs.tbdLibs.naisfulTestApp)
     testImplementation(libs.tbdLibs.rapidsAndRiversTest)
     testImplementation(libs.tbdLibs.signedJwtIssuerTest)

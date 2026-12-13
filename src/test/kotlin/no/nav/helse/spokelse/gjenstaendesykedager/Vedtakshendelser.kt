@@ -21,6 +21,7 @@ internal fun TbdUtbetalingHåndterer.lagreVedtak(
     type: String = "utbetaling_utbetalt",
 ): UUID {
     val fom = tom.withDayOfMonth(1)
+
     @Language("JSON")
     val json =
         """

@@ -2,7 +2,9 @@
 
 Spøkelse deler informasjon om utbetalte sykepengeperioder og gjenstående sykedager fra Spleis og Infotrygd gjennom et HTTP-API.
 
-[![Bygg, test og deploy](https://github.com/navikt/helse-spokelse/actions/workflows/main.yml/badge.svg)](https://github.com/navikt/helse-spokelse/actions/workflows/main.yml)
+[![Bygg, test og deploy](https://github.com/navikt/sp-spokelse/actions/workflows/main.yml/badge.svg)](https://github.com/navikt/sp-spokelse/actions/workflows/main.yml)
+
+Imaget heter `sp-spokelse` som repoet, men Nais-applikasjonen heter av historiske grunner `spokelse` og ikke `sp-spokelse`.
 
 [Swagger Doc](https://spokelse.intern.nav.no/swagger). Specen ligger på `/openapi.json`.
 
