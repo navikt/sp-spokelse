@@ -75,6 +75,11 @@ internal class UtbetaltePerioderApiTest : AbstractE2ETest() {
     }
 
     @Test
+    fun `ksg-les gir 200 på utbetalte-perioder`() {
+        assertUtbetaltePerioder("utbetalte-perioder", rolle = "ksg-les", forventetHttpStatus = 200)
+    }
+
+    @Test
     fun `en annen gruppe gir 403`() {
         assertUtbetaltePerioder("utbetalte-perioder", rolle = null, grupper = listOf("en-annen-gruppe"), forventetHttpStatus = 403)
     }

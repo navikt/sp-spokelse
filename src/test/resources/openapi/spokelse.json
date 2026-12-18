@@ -160,7 +160,7 @@
       "post" : {
         "tags" : [ "Utbetalte perioder" ],
         "summary" : "Hent utbetalte perioder gruppert etter oppløsning",
-        "description" : "Gir de utbetalte sykepengeperiodene til en person mellom `fom` og `tom`, fra Spleis og Infotrygd.\n\nKonsument: spapi.\n\n`oppløsning` i requesten bestemmer hva periodene grupperes på, og dermed hvilke felter hver periode har.\nSammenhengende og overlappende perioder med like verdier for det som er valgt, slås sammen til én periode.\n`fom`, `tom` og `tags` er alltid med. Gyldige verdier i `oppløsning`:\n- `personidentifikator`: gir feltet `personidentifikator`.\n- `organisasjonsnummer`: gir feltet `organisasjonsnummer`. Det er `null` når perioden ikke har arbeidsgiver.\n- `grad`: gir feltet `grad`.\n- `kilde`: legger ikke til noe felt, men gjør at perioder fra Infotrygd og Spleis grupperes hver for seg.\n\n`oppløsning` kan være tom. Da får du bare `fom`, `tom` og `tags`. Perioder uten arbeidsgiver grupperes aldri.\n\nKrever et Azure AD-token med rollen `spleiselaget-les`.",
+        "description" : "Gir de utbetalte sykepengeperiodene til en person mellom `fom` og `tom`, fra Spleis og Infotrygd.\n\n`oppløsning` i requesten bestemmer hva periodene grupperes på, og dermed hvilke felter hver periode har.\nSammenhengende og overlappende perioder med like verdier for det som er valgt, slås sammen til én periode.\n`fom`, `tom` og `tags` er alltid med. Gyldige verdier i `oppløsning`:\n- `personidentifikator`: gir feltet `personidentifikator`.\n- `organisasjonsnummer`: gir feltet `organisasjonsnummer`. Det er `null` når perioden ikke har arbeidsgiver.\n- `grad`: gir feltet `grad`.\n- `kilde`: legger ikke til noe felt, men gjør at perioder fra Infotrygd og Spleis grupperes hver for seg.\n\n`oppløsning` kan være tom. Da får du bare `fom`, `tom` og `tags`. Perioder uten arbeidsgiver grupperes aldri.\n\nKrever et Azure AD-token med rollen `spleiselaget-les` eller `ksg-les`.",
         "operationId" : "hentUtbetaltePerioder",
         "parameters" : [ ],
         "requestBody" : {
@@ -237,7 +237,7 @@
             }
           },
           "403" : {
-            "description" : "Tokenet har ikke rollen `spleiselaget-les`.",
+            "description" : "Tokenet har ikke rollen `spleiselaget-les` eller `ksg-les`.",
             "headers" : { },
             "content" : {
               "application/problem+json" : {

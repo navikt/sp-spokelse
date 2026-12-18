@@ -63,6 +63,12 @@ spec:
           permissions:
             roles:
               - "dagpenger-les"
+        - application: ksg-saksbehandling-backend
+          namespace: sykepenger-ksg
+          cluster: dev-gcp
+          permissions:
+            roles:
+              - "ksg-les"
         - application: modiapersonoversikt-api
           namespace: personoversikt
           cluster: dev-gcp

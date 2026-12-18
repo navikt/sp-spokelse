@@ -19,7 +19,7 @@ private val objectMapper = jacksonObjectMapper()
 private val logger = navngittLogger("no.nav.helse.spokelse.utbetalteperioder.UtbetaltePerioderApi")
 
 internal fun Route.utbetaltePerioderApi(utbetaltePerioder: UtbetaltePerioder) {
-    postMedRolle("/utbetalte-perioder", "spleiselaget-les", dokumentasjon = { utbetaltePerioderDokumentasjon() }) {
+    postMedRolle("/utbetalte-perioder", "spleiselaget-les", "ksg-les", dokumentasjon = { utbetaltePerioderDokumentasjon() }) {
         svar<ApiUtbetaltePerioderMedOppløsningRequest, _> { request ->
             utbetaltePerioder.hent(request.tilPersonidentifikatorer(), request.fom, request.tom, request.tilGroupBy()).tilApiUtbetaltePerioder(request.tilGroupBy())
         }
@@ -161,8 +161,6 @@ private fun RouteConfig.utbetaltePerioderDokumentasjon() {
     description =
         """
         Gir de utbetalte sykepengeperiodene til en person mellom `fom` og `tom`, fra Spleis og Infotrygd.
-
-        Konsument: spapi.
 
         `oppløsning` i requesten bestemmer hva periodene grupperes på, og dermed hvilke felter hver periode har.
         Sammenhengende og overlappende perioder med like verdier for det som er valgt, slås sammen til én periode.
