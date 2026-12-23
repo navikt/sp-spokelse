@@ -18,7 +18,6 @@ import io.swagger.v3.oas.models.media.Schema
 import kotlinx.serialization.Required
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.UseContextualSerialization
-import no.nav.helse.spokelse.Auditlogg
 import no.nav.helse.spokelse.Tags
 import no.nav.helse.spokelse.felles.Personidentifikator
 import no.nav.helse.spokelse.medKjernetilgangTil
@@ -37,13 +36,11 @@ internal const val PERSONOVERSIKT_SCOPE = "personoversikt-les"
 internal fun Route.personoversiktApi(
     personoversikt: Personoversikt,
     tilgangskontroll: PopulasjonstilgangskontrollProvider,
-    auditlogg: Auditlogg,
 ) {
     postMedOboToken("/v2/utbetalte-perioder-personoversikt", PERSONOVERSIKT_SCOPE, dokumentasjon = { personoversiktDokumentasjon() }) { saksbehandler ->
         val request = call.receiveText().somGyldigForespørsel() ?: throw BadRequestException(UGYLDIG_FORESPØRSEL)
-        medKjernetilgangTil(request.personidentifikatorer, saksbehandler, tilgangskontroll, auditlogg) {
+        medKjernetilgangTil(request.personidentifikatorer, saksbehandler, tilgangskontroll) {
             val perioder = personoversikt.hent(request.personidentifikatorer, request.fom, request.tom)
-            request.personidentifikatorer.forEach { auditlogg.lest(saksbehandler, it) }
             logger.info(
                 "Svarer på /v2/utbetalte-perioder-personoversikt",
                 "personidentifikatorer" to request.personidentifikatorer.joinToString(),
@@ -594,7 +591,7 @@ private val BESKRIVELSE =
 
     Konsument: Personoversikt (`modiapersonoversikt-api`).
 
-    Spøkelse sjekker kjerneregelsettet i Tilgangsmaskinen for hver person, med OBO-tokenet til saksbehandleren, og audit-logger oppslaget.
+    Spøkelse sjekker kjerneregelsettet i Tilgangsmaskinen for hver person, med OBO-tokenet til saksbehandleren.
     Avslag for én av personene gir 403 for hele kallet. Spøkelse gir aldri et halvt svar: feiler Tilgangsmaskinen, Infotrygd eller Speil-dataene, feiler hele kallet.
 
     Hver periode har yrkesaktiviteter, hver yrkesaktivitet har mottakere, og hver mottaker har utbetalingsperioder.

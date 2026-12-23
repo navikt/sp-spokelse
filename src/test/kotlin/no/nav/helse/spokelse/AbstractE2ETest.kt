@@ -15,7 +15,6 @@ import io.micrometer.prometheusmetrics.PrometheusMeterRegistry
 import kotlinx.coroutines.runBlocking
 import kotliquery.sessionOf
 import no.nav.helse.spokelse.felles.FakeAccessTokenProvider
-import no.nav.helse.spokelse.felles.FakeAuditlogg
 import no.nav.helse.spokelse.felles.FakeTilgangsmaskinen
 import no.nav.helse.spokelse.felles.Infotrygd
 import no.nav.helse.spokelse.felles.asSQL
@@ -132,7 +131,6 @@ internal abstract class AbstractE2ETest {
     protected var utviklergruppe: String? = UTVIKLERGRUPPE
     protected var miljø = Miljø.DEV
     protected lateinit var tilgangsmaskinen: FakeTilgangsmaskinen
-    protected lateinit var auditlogg: FakeAuditlogg
 
     private val issuer = Issuer("spkelse_issuer", "spokelse_azure_ad_app_id")
     private val auth by lazy {
@@ -172,7 +170,6 @@ internal abstract class AbstractE2ETest {
         utviklergruppe = UTVIKLERGRUPPE
         miljø = Miljø.DEV
         tilgangsmaskinen = FakeTilgangsmaskinen()
-        auditlogg = FakeAuditlogg()
     }
 
     @AfterEach
@@ -219,7 +216,6 @@ internal abstract class AbstractE2ETest {
                     miljø = miljø,
                     personoversikt = Personoversikt(infotrygd, tbdUtbetalingApi, gamleUtbetalingerDao, ::dataSource),
                     tilgangskontroll = tilgangsmaskinen,
-                    auditlogg = auditlogg,
                     utviklergruppe = utviklergruppe,
                 )
             },

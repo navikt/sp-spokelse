@@ -7,8 +7,6 @@ import io.ktor.http.ContentType
 import no.nav.helse.spokelse.AbstractE2ETest
 import no.nav.helse.spokelse.AbstractE2ETest.Companion.UTVIKLERGRUPPE
 import no.nav.helse.spokelse.Miljø
-import no.nav.helse.spokelse.felles.FakeAuditlogg
-import no.nav.helse.spokelse.felles.Personidentifikator
 import no.nav.helse.spokelse.tbdutbetaling.Oppdrag
 import no.nav.helse.spokelse.tbdutbetaling.Utbetalingslinje
 import no.nav.helse.spokelse.tbdutbetaling.utbetalingUtbetalt
@@ -262,22 +260,7 @@ internal class PersonoversiktApiTest : AbstractE2ETest() {
     }
 
     @Test
-    fun `audit-logger hver person i oppslaget`() {
-        val annenPerson = lagIdentitetsnummer()
-
-        assertPersonoversikt(requestBody = """{"personidentifikatorer": ["$FØDSELSNUMMER", "$annenPerson"], "fom": "2024-01-01", "tom": "2024-12-31"}""")
-
-        assertEquals(
-            listOf(
-                FakeAuditlogg.Innslag(NAV_IDENT, Personidentifikator(FØDSELSNUMMER), FakeAuditlogg.Utfall.LEST),
-                FakeAuditlogg.Innslag(NAV_IDENT, Personidentifikator(annenPerson), FakeAuditlogg.Utfall.LEST),
-            ),
-            auditlogg.innslag,
-        )
-    }
-
-    @Test
-    fun `avslag for én av personene gir 403 og audit-logges som Deny`() {
+    fun `avslag for én av personene gir 403`() {
         val skjermetPerson = lagIdentitetsnummer()
         tilgangsmaskinen.svar(skjermetPerson, TilgangskontrollResultat.ManglerTilgang(TilgangSomMangler.EgenAnsatt))
 
@@ -285,47 +268,34 @@ internal class PersonoversiktApiTest : AbstractE2ETest() {
             forventetHttpStatus = 403,
             requestBody = """{"personidentifikatorer": ["$FØDSELSNUMMER", "$skjermetPerson"], "fom": "2024-01-01", "tom": "2024-12-31"}""",
         )
-
-        assertEquals(
-            listOf(FakeAuditlogg.Innslag(NAV_IDENT, Personidentifikator(skjermetPerson), FakeAuditlogg.Utfall.AVSLÅTT)),
-            auditlogg.innslag,
-        )
     }
 
     @Test
-    fun `person som Tilgangsmaskinen ikke finner gir 404 uten audit-logging`() {
+    fun `person som Tilgangsmaskinen ikke finner gir 404`() {
         tilgangsmaskinen.svar(FØDSELSNUMMER, TilgangskontrollResultat.IdentIkkeFunnet)
 
         assertPersonoversikt(forventetHttpStatus = 404)
-
-        assertEquals(emptyList<FakeAuditlogg.Innslag>(), auditlogg.innslag)
     }
 
     @Test
-    fun `uventet svar fra Tilgangsmaskinen gir 503 uten audit-logging`() {
+    fun `uventet svar fra Tilgangsmaskinen gir 503`() {
         tilgangsmaskinen.svar(FØDSELSNUMMER, TilgangskontrollResultat.UventetFeil("Uventet status fra tilgangsmaskinen: 500"))
 
         assertPersonoversikt(forventetHttpStatus = 503)
-
-        assertEquals(emptyList<FakeAuditlogg.Innslag>(), auditlogg.innslag)
     }
 
     @Test
-    fun `Tilgangsmaskinen som ikke svarer gir 503 uten audit-logging`() {
+    fun `Tilgangsmaskinen som ikke svarer gir 503`() {
         tilgangsmaskinen.feiler(FØDSELSNUMMER, IOException("Connection refused"))
 
         assertPersonoversikt(forventetHttpStatus = 503)
-
-        assertEquals(emptyList<FakeAuditlogg.Innslag>(), auditlogg.innslag)
     }
 
     @Test
-    fun `Infotrygd nede gir 500 uten audit-logging`() {
+    fun `Infotrygd nede gir 500`() {
         infotrygdperioder = null
 
         assertPersonoversikt(forventetHttpStatus = 500)
-
-        assertEquals(emptyList<FakeAuditlogg.Innslag>(), auditlogg.innslag)
     }
 
     @Test

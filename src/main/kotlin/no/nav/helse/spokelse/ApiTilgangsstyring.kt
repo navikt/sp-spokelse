@@ -98,7 +98,6 @@ internal suspend fun RoutingContext.medKjernetilgangTil(
     personidentifikatorer: Set<Personidentifikator>,
     saksbehandler: Saksbehandler,
     tilgangskontroll: PopulasjonstilgangskontrollProvider,
-    auditlogg: Auditlogg,
     block: suspend () -> Unit,
 ) {
     personidentifikatorer.forEach { personidentifikator ->
@@ -116,7 +115,6 @@ internal suspend fun RoutingContext.medKjernetilgangTil(
         when (resultat) {
             TilgangskontrollResultat.Ok -> {}
             is TilgangskontrollResultat.ManglerTilgang -> {
-                auditlogg.avslått(saksbehandler, personidentifikator)
                 logger.info(
                     "Saksbehandleren mangler tilgang til personen",
                     "personidentifikator" to personidentifikator.toString(),

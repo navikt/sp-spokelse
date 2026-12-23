@@ -141,7 +141,7 @@ fun launchApplication(env: Map<String, String>) {
                         readyCheck = rapid::isReady,
                         preStopHook = preStopHook::handlePreStopRequest,
                     ) {
-                        spokelse(auth, gamleUtbetalingerDao, tbdUtbetalingApi, utbetaltePerioder, gjenståendeSykedager, meterRegistry, miljø, personoversikt, tilgangskontroll, Auditlogger, env["UTVIKLERGRUPPE"])
+                        spokelse(auth, gamleUtbetalingerDao, tbdUtbetalingApi, utbetaltePerioder, gjenståendeSykedager, meterRegistry, miljø, personoversikt, tilgangskontroll, env["UTVIKLERGRUPPE"])
                     }
                 }
             },
@@ -188,7 +188,6 @@ internal fun Application.spokelse(
     miljø: Miljø,
     personoversikt: Personoversikt,
     tilgangskontroll: PopulasjonstilgangskontrollProvider,
-    auditlogg: Auditlogg,
     utviklergruppe: String? = null,
 ) {
     utviklergruppe?.let { attributes.put(UtviklergruppeKey, it) }
@@ -200,7 +199,7 @@ internal fun Application.spokelse(
             grunnlagApi(gamleUtbetalingerDao, tbdUtbetalingApi)
             utbetaltePerioderApi(utbetaltePerioder)
             gjenståendeSykedagerApi(gjenståendeSykedager, meterRegistry)
-            personoversiktApi(personoversikt, tilgangskontroll, auditlogg)
+            personoversiktApi(personoversikt, tilgangskontroll)
         }
     }
 }
